@@ -1,0 +1,287 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Light Theme - Neutral Pastels */
+  --bg-primary: #F7F5F0; /* Soft beige */
+  --bg-secondary: #EBE7E0; /* Deeper beige */
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --text-primary: #3D3C3A; /* Warm dark grey */
+  --text-secondary: #7A7873; /* Warm light grey */
+  
+  /* Accent Colors */
+  --accent-lavender: #6A3E85; /* Deep Purple */
+  --accent-blue: #1A5B8C; /* Deep Blue */
+  --accent-green: #2D6A4F; /* Deep Green */
+  --accent-peach: #B85042; /* Deep Rust/Red */
+  
+  /* Chart Colors */
+  --chart-1: #1A5B8C;
+  --chart-2: #6A3E85;
+  --chart-3: #2D6A4F;
+  
+  /* UI Elements */
+  --border-color: rgba(216, 208, 223, 0.4);
+  --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 20px 40px rgba(198, 209, 216, 0.2);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.5);
+  --glass-bg: rgba(255, 255, 255, 0.4);
+  --sidebar-bg: rgba(247, 245, 240, 0.8);
+}
+
+[data-theme='dark'] {
+  /* Dark Theme - Muted Luxury */
+  --bg-primary: #1E1D1C;
+  --bg-secondary: #272625;
+  --bg-card: rgba(39, 38, 37, 0.6);
+  --text-primary: #F7F5F0;
+  --text-secondary: #A8A6A1;
+  
+  /* Accent Colors */
+  --accent-lavender: #8E44AD; /* Rich Amethyst */
+  --accent-blue: #2980B9; /* Strong Blue */
+  --accent-green: #27AE60; /* Strong Emerald */
+  --accent-peach: #D35400; /* Strong Burnt Orange */
+
+  /* Chart Colors */
+  --chart-1: #2980B9;
+  --chart-2: #8E44AD;
+  --chart-3: #27AE60;
+  
+  /* UI Elements */
+  --border-color: rgba(255, 255, 255, 0.08);
+  --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.4);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.05);
+  --glass-bg: rgba(39, 38, 37, 0.4);
+  --sidebar-bg: rgba(30, 29, 28, 0.8);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle Animated Background */
+body::before, body::after {
+  content: '';
+  position: fixed;
+  width: 50vw;
+  height: 50vw;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: -1;
+  opacity: 0.4;
+  animation: float 20s infinite ease-in-out alternate;
+}
+
+body::before {
+  top: -10vw;
+  left: -10vw;
+  background: var(--accent-lavender);
+}
+
+body::after {
+  bottom: -10vw;
+  right: -10vw;
+  background: var(--accent-blue);
+  animation-delay: -10s;
+}
+
+@keyframes float {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(5vw, 5vw) scale(1.1); }
+}
+
+/* Glassmorphism Utilities */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: var(--glass-border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: var(--glass-border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-md);
+  padding: 24px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Layout Utilities */
+.layout-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding: 32px;
+  margin-left: 280px; /* Sidebar width */
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+@media (max-width: 1024px) {
+  .main-content {
+    margin-left: 80px; /* Collapsed sidebar width */
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+    padding: 20px;
+    padding-bottom: 100px; /* Space for bottom nav on mobile */
+  }
+}
+
+/* Typography Utilities */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.text-muted {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+/* Positive / Negative Indicators */
+.indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.indicator.positive {
+  color: #5D7A5D;
+  background-color: rgba(203, 213, 192, 0.3);
+}
+
+[data-theme='dark'] .indicator.positive {
+  color: #A3B8A3;
+  background-color: rgba(131, 140, 121, 0.2);
+}
+
+.indicator.negative {
+  color: #9C6666;
+  background-color: rgba(238, 215, 197, 0.4);
+}
+
+[data-theme='dark'] .indicator.negative {
+  color: #C29696;
+  background-color: rgba(156, 137, 123, 0.2);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Component specifics will go to their own CSS files if needed, but we can keep most in one file for simplicity or use CSS modules. Let's use vanilla CSS in App.css / index.css. */
+
+.btn {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 10px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--bg-secondary);
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: #1a1a1a;
+}
+
+.btn-primary:hover {
+  background: #B4C2CA;
+}
+
+[data-theme='dark'] .btn-primary {
+  background: var(--accent-blue);
+  color: #F7F5F0;
+}
+
+/* Avatar styling */
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--bg-primary);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Status Skeleton for loading states if needed */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--border-color) 50%, var(--bg-secondary) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
